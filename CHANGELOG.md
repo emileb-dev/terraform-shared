@@ -4,6 +4,8 @@ All notable changes to this project are documented here. The format is based on 
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-21
+
 ### Added
 
 - `ecs-service` and `lambda`: optional `permissions_boundary_arn`, set on every role the module creates. Defaults to null, so existing plans are unchanged.

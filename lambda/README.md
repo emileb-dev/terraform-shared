@@ -43,7 +43,7 @@ data "aws_iam_policy_document" "application" {
 }
 
 module "function" {
-  source = "git::https://github.com/ebronkhorst94/terraform-shared.git//lambda?ref=v0.1.1"
+  source = "git::https://github.com/ebronkhorst94/terraform-shared.git//lambda?ref=v0.1.2"
 
   name        = "example"
   filename    = data.archive_file.function.output_path
