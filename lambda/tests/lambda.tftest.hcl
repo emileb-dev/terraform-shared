@@ -188,3 +188,26 @@ run "invalid_log_level" {
 
   expect_failures = [var.log_level]
 }
+
+run "permissions_boundary" {
+  command = plan
+
+  variables {
+    permissions_boundary_arn = "arn:aws:iam::111111111111:policy/example-boundary"
+  }
+
+  assert {
+    condition     = aws_iam_role.main.permissions_boundary == "arn:aws:iam::111111111111:policy/example-boundary"
+    error_message = "the execution role must carry the given boundary"
+  }
+}
+
+run "invalid_permissions_boundary_arn" {
+  command = plan
+
+  variables {
+    permissions_boundary_arn = "not-an-arn"
+  }
+
+  expect_failures = [var.permissions_boundary_arn]
+}

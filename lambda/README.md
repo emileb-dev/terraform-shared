@@ -106,6 +106,7 @@ No modules.
 | log\_level | Application log level emitted in the JSON log format | `string` | `"INFO"` | no |
 | log\_retention\_days | Retention in days for the function log group | `number` | `30` | no |
 | memory\_size | Memory in MiB; CPU scales with it | `number` | `256` | no |
+| permissions\_boundary\_arn | IAM policy ARN set as the permissions boundary of every role this module creates. Required when the deploying principal may only create roles that carry a boundary. Null sets none. | `string` | `null` | no |
 | policy\_json | Rendered aws\_iam\_policy\_document JSON for the function's AWS access, including any secrets it reads. Null creates the role with logging permissions only. | `string` | `null` | no |
 | reserved\_concurrent\_executions | Concurrency reserved for the function. -1 leaves it unreserved. | `number` | `-1` | no |
 | runtime | Lambda runtime identifier | `string` | `"python3.13"` | no |

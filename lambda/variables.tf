@@ -82,6 +82,17 @@ variable "policy_json" {
   default     = null
 }
 
+variable "permissions_boundary_arn" {
+  description = "IAM policy ARN set as the permissions boundary of every role this module creates. Required when the deploying principal may only create roles that carry a boundary. Null sets none."
+  type        = string
+  default     = null
+
+  validation {
+    condition     = var.permissions_boundary_arn == null || can(regex("^arn:aws[a-z-]*:iam::[0-9]{12}:policy/", var.permissions_boundary_arn))
+    error_message = "permissions_boundary_arn must be a customer-managed IAM policy ARN or null."
+  }
+}
+
 variable "vpc_config" {
   description = "Subnets and security groups to attach the function to. Null runs it outside a VPC with AWS-managed outbound internet. Attached functions get no public IP and need a NAT or VPC endpoints for egress."
   type = object({
