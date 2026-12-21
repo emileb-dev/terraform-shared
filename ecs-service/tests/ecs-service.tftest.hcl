@@ -331,3 +331,40 @@ run "invalid_ephemeral_storage_gib" {
 
   expect_failures = [var.ephemeral_storage_gib]
 }
+
+run "no_permissions_boundary_by_default" {
+  command = plan
+
+  assert {
+    condition     = aws_iam_role.execution.permissions_boundary == null && aws_iam_role.task.permissions_boundary == null
+    error_message = "roles must carry no boundary unless one is given"
+  }
+}
+
+run "permissions_boundary" {
+  command = plan
+
+  variables {
+    permissions_boundary_arn = "arn:aws:iam::111111111111:policy/example-boundary"
+  }
+
+  assert {
+    condition     = aws_iam_role.execution.permissions_boundary == "arn:aws:iam::111111111111:policy/example-boundary"
+    error_message = "the execution role must carry the given boundary"
+  }
+
+  assert {
+    condition     = aws_iam_role.task.permissions_boundary == "arn:aws:iam::111111111111:policy/example-boundary"
+    error_message = "the task role must carry the given boundary"
+  }
+}
+
+run "invalid_permissions_boundary_arn" {
+  command = plan
+
+  variables {
+    permissions_boundary_arn = "arn:aws:iam::aws:policy/AdministratorAccess"
+  }
+
+  expect_failures = [var.permissions_boundary_arn]
+}

@@ -131,6 +131,17 @@ variable "task_policy_json" {
   default     = null
 }
 
+variable "permissions_boundary_arn" {
+  description = "IAM policy ARN set as the permissions boundary of every role this module creates. Required when the deploying principal may only create roles that carry a boundary. Null sets none."
+  type        = string
+  default     = null
+
+  validation {
+    condition     = var.permissions_boundary_arn == null || can(regex("^arn:aws[a-z-]*:iam::[0-9]{12}:policy/", var.permissions_boundary_arn))
+    error_message = "permissions_boundary_arn must be a customer-managed IAM policy ARN or null."
+  }
+}
+
 variable "health_check" {
   description = "Container health check. command is the full form, e.g. [\"CMD-SHELL\", \"curl -f http://localhost:8080/actuator/health || exit 1\"]."
   type = object({
