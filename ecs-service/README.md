@@ -75,7 +75,7 @@ A runnable example lives in [examples/ecs-service.tf](../examples/ecs-service.tf
 
 ```hcl
 module "ctx" {
-  source = "git::https://github.com/ebronkhorst94/terraform-shared.git//ctx?ref=v0.1.2"
+  source = "git::https://github.com/ebronkhorst94/terraform-shared.git//ctx?ref=v0.1.3"
 }
 
 data "aws_security_group" "example_worker" {
@@ -96,7 +96,7 @@ data "aws_iam_policy_document" "example_api" {
 }
 
 module "example_api" {
-  source = "git::https://github.com/ebronkhorst94/terraform-shared.git//ecs-service?ref=v0.1.2"
+  source = "git::https://github.com/ebronkhorst94/terraform-shared.git//ecs-service?ref=v0.1.3"
 
   name                       = "example-api"
   environment                = "staging"

@@ -29,7 +29,7 @@ No statement grants `kms:*`, and the account root is not delegated, so IAM ident
 
 ```hcl
 module "kms" {
-  source = "git::https://github.com/ebronkhorst94/terraform-shared.git//kms?ref=v0.1.2"
+  source = "git::https://github.com/ebronkhorst94/terraform-shared.git//kms?ref=v0.1.3"
 
   name                = "s3/example-artifacts"
   description         = "Encrypts the example-artifacts bucket"

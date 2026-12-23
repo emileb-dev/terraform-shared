@@ -4,6 +4,8 @@ All notable changes to this project are documented here. The format is based on 
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-12-23
+
 ### Added
 
 - `lambda`: optional `tracing_enabled`, which turns on active X-Ray tracing and lets the execution role send traces. Defaults to false, so existing plans are unchanged.
