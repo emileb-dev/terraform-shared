@@ -40,6 +40,13 @@ override_data {
   }
 }
 
+override_data {
+  target = data.aws_iam_policy_document.xray
+  values = {
+    json = "{\"Version\":\"2012-10-17\",\"Statement\":[]}"
+  }
+}
+
 variables {
   name     = "example"
   filename = "versions.tf"
@@ -210,4 +217,31 @@ run "invalid_permissions_boundary_arn" {
   }
 
   expect_failures = [var.permissions_boundary_arn]
+}
+
+run "tracing_disabled_by_default" {
+  command = plan
+
+  assert {
+    condition     = length(aws_lambda_function.main.tracing_config) == 0 && length(aws_iam_role_policy.xray) == 0
+    error_message = "tracing and its permissions must be absent by default"
+  }
+}
+
+run "tracing_enabled" {
+  command = plan
+
+  variables {
+    tracing_enabled = true
+  }
+
+  assert {
+    condition     = aws_lambda_function.main.tracing_config[0].mode == "Active"
+    error_message = "tracing_enabled must turn on active tracing"
+  }
+
+  assert {
+    condition     = toset(data.aws_iam_policy_document.xray[0].statement[0].actions) == toset(["xray:PutTraceSegments", "xray:PutTelemetryRecords"])
+    error_message = "the role must only get X-Ray write permissions"
+  }
 }

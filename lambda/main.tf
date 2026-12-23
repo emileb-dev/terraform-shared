@@ -6,7 +6,7 @@ resource "aws_lambda_function" "main" {
   #checkov:skip=CKV_AWS_116:DLQ applies only to async invocation; failure destinations are configured by the caller
   #checkov:skip=CKV_AWS_173:Environment variables use the Lambda service key; secrets are read from Secrets Manager, not env
   #checkov:skip=CKV_AWS_272:Code signing depends on the consumer's build pipeline and signing profile
-  #checkov:skip=CKV_AWS_50:X-Ray tracing is a consumer choice with per-trace cost
+  #checkov:skip=CKV_AWS_50:X-Ray tracing is opt-in through tracing_enabled; it has a per-trace cost
   function_name = local.function_name
   description   = var.description
   role          = aws_iam_role.main.arn
@@ -39,6 +39,14 @@ resource "aws_lambda_function" "main" {
     }
   }
 
+  dynamic "tracing_config" {
+    for_each = var.tracing_enabled ? { main = "Active" } : {}
+
+    content {
+      mode = tracing_config.value
+    }
+  }
+
   logging_config {
     log_format            = "JSON"
     log_group             = aws_cloudwatch_log_group.main.name
@@ -48,7 +56,7 @@ resource "aws_lambda_function" "main" {
 
   tags = merge(var.tags, { Name = local.function_name })
 
-  depends_on = [aws_iam_role_policy.logs]
+  depends_on = [aws_iam_role_policy.logs, aws_iam_role_policy.xray]
 }
 
 resource "aws_lambda_alias" "main" {

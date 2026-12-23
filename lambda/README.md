@@ -12,6 +12,7 @@ Lambda function with its execution role, a pre-created JSON-format log group, an
 | --------- | ------ |
 | Execution role | `logs:CreateLogStream` / `logs:PutLogEvents` on its own log group, plus whatever `policy_json` grants |
 | Execution role, with `vpc_config` | ENI management (`ec2:*NetworkInterface*`, `ec2:DescribeSubnets`, IP assignment), which has no resource-level scoping |
+| Execution role, with `tracing_enabled` | `xray:PutTraceSegments` / `xray:PutTelemetryRecords`, which have no resource-level scoping |
 
 The role has no `logs:CreateLogGroup`; the module creates the group so retention is enforced from the first invocation.
 
@@ -85,11 +86,13 @@ No modules.
 | [aws_iam_role_policy.application](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/iam_role_policy) | resource |
 | [aws_iam_role_policy.logs](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/iam_role_policy) | resource |
 | [aws_iam_role_policy.vpc](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/iam_role_policy) | resource |
+| [aws_iam_role_policy.xray](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/iam_role_policy) | resource |
 | [aws_lambda_alias.main](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/lambda_alias) | resource |
 | [aws_lambda_function.main](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/lambda_function) | resource |
 | [aws_iam_policy_document.assume_role](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/iam_policy_document) | data source |
 | [aws_iam_policy_document.logs](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/iam_policy_document) | data source |
 | [aws_iam_policy_document.vpc](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/iam_policy_document) | data source |
+| [aws_iam_policy_document.xray](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/iam_policy_document) | data source |
 
 ## Inputs
 
@@ -112,6 +115,7 @@ No modules.
 | runtime | Lambda runtime identifier | `string` | `"python3.13"` | no |
 | tags | Tags applied to all resources | `map(string)` | `{}` | no |
 | timeout | Maximum run time in seconds | `number` | `30` | no |
+| tracing\_enabled | Trace every sampled invocation with AWS X-Ray and let the execution role send traces. Billed per trace. | `bool` | `false` | no |
 | vpc\_config | Subnets and security groups to attach the function to. Null runs it outside a VPC with AWS-managed outbound internet. Attached functions get no public IP and need a NAT or VPC endpoints for egress. | ```object({ subnet_ids = list(string) security_group_ids = list(string) })``` | `null` | no |
 
 ## Outputs
