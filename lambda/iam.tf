@@ -69,3 +69,24 @@ resource "aws_iam_role_policy" "vpc" {
   role   = aws_iam_role.main.id
   policy = data.aws_iam_policy_document.vpc[0].json
 }
+
+# X-Ray write actions do not support resource-level permissions
+data "aws_iam_policy_document" "xray" {
+  #checkov:skip=CKV_AWS_111:X-Ray write actions do not support resource-level permissions
+  #checkov:skip=CKV_AWS_356:X-Ray write actions do not support resource-level permissions
+  count = var.tracing_enabled ? 1 : 0
+
+  statement {
+    sid       = "Traces"
+    actions   = ["xray:PutTraceSegments", "xray:PutTelemetryRecords"]
+    resources = ["*"]
+  }
+}
+
+resource "aws_iam_role_policy" "xray" {
+  count = var.tracing_enabled ? 1 : 0
+
+  name   = "xray"
+  role   = aws_iam_role.main.id
+  policy = data.aws_iam_policy_document.xray[0].json
+}

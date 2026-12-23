@@ -119,6 +119,12 @@ variable "log_level" {
   }
 }
 
+variable "tracing_enabled" {
+  description = "Trace every sampled invocation with AWS X-Ray and let the execution role send traces. Billed per trace."
+  type        = bool
+  default     = false
+}
+
 variable "log_retention_days" {
   description = "Retention in days for the function log group"
   type        = number
